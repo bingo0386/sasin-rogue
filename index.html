@@ -454,7 +454,7 @@ function petStars(x,y,rad){const gr=p.inv[p.eq]?.gr||0,c=['','#ffd23f','#6ae8ff'
 function gradeAnim(s,n,win){const id=s.id,old=url(n?gsprite(id,n):ws0(id)),c=win?['','#ffd23f','#6ae8ff','#ff5ad0'][n+1]:'#8a8a9a';fuseT.forEach(clearTimeout);fuseT=[];
 pop(`${FUSE_CSS}<h2>${GN[n+1]} 승급 중…</h2><div class="fz" style="--c:${c}"><i class="ring"></i><i class="core"></i>${[0,1,2,3,4,5].map(j=>`<img class="m" style="--a:${j*60}deg" src="${old}">`).join('')}<i class="boom"></i></div>`,[]);
 const at=(ms,f)=>fuseT.push(setTimeout(f,ms));for(let j=0;j<12;j++)at(j*130,()=>snd(220+j*75,.13,'triangle',.05));at(1600,()=>snd(90,.5,'sawtooth',.09));
-at(2300,()=>{if(win){snd(1200,.4,'triangle',.08);say(GN[n+1]+' 승급 성공!','#ffd23f')}else snd(200,.3);pop(`<h2>${win?GN[n+1]+' 승급 성공!':'승급 실패'}</h2><img src="${url(win?gsprite(id,n+1):n?gsprite(id,n):ws0(id))}" style="width:180px;display:block;margin:12px auto"><p>${win?'새로운 모습을 얻었습니다':'무기는 그대로입니다'}</p>`,[['확인',()=>bag(p.inv.indexOf(s))]])})}
+at(2300,()=>{if(win){snd(1200,.4,'triangle',.08);say(GN[n+1]+' 승급 성공!','#ffd23f')}else snd(200,.3);pop(`<h2>${win?GN[n+1]+' 승급 성공!':'승급 실패'}</h2><img src="${url(win?gsprite(id,n+1):n?gsprite(id,n):ws0(id))}" style="width:180px;display:block;margin:12px auto"><p>${win?'새로운 모습을 얻었습니다':'실패하여 강화가 +0으로 돌아갔습니다'}</p>`,[['확인',()=>bag(p.inv.indexOf(s))]])})}
 const url=c=>c.url||(c.url=c.toDataURL());
 
 // ===== 사용자가 보내 준 그림 적용 =====
@@ -691,7 +691,7 @@ let wdmg=(s=me())=>W[s.id].dmg*MUL[W[s.id].tier]*(1+.16*(s.lv-1))*(s.lv>=7?2.2:1
 // ===== 각성(+6) · 승급 · 세트 펫 =====
 const GN=['','각성','초월','신화'],GM=[1,1.5,2.1,3],GC=[60,40,25],GP=[250,600,1200];
 function awaken(){const c=wd().color;flash=.8;flashC=c;quake(26);for(let i=0;i<3;i++)ring(p.x,p.y,80+i*50,c,10,.8+i*.1);burst(p.x,p.y,'#ffd23f',80,360,4);say('숨겨진 힘 각성! 공격력 2.2배','#ffd23f')}
-function gradeBtn(s){const n=s.gr||0;if(s.lv<7||n>=3)return false;return[`승급 도전 → ${GN[n+1]} (성공 ${GC[n]}% · ${GP[n]}냥)`,()=>{if(p.coin<GP[n]){say('엽전이 모자랍니다','#ff8a8a')}else{p.coin-=GP[n];const win=R()*100<GC[n];if(win)s.gr=n+1;save();hud();gradeAnim(s,n,win)}}]}
+function gradeBtn(s){const n=s.gr||0;if(s.lv<7||n>=3)return false;return[`승급 도전 → ${GN[n+1]} (성공 ${GC[n]}% · ${GP[n]}냥 · 실패 시 +0)`,()=>{if(p.coin<GP[n]){say('엽전이 모자랍니다','#ff8a8a')}else{p.coin-=GP[n];const win=R()*100<GC[n];if(win)s.gr=n+1;else s.lv=1;save();hud();gradeAnim(s,n,win)}}]}
 const putPet=(put,y,fn)=>put(y,()=>{const k=synOn()?1.55:1;g.save();g.translate(pet.x,pet.y+8);g.scale(k,k);g.translate(-pet.x,-pet.y-8);fn();g.restore()});
 function bigAura(x,y,c,r){g.save();g.globalCompositeOperation='lighter';const q=g.createRadialGradient(x,y-12,2,x,y-12,r*1.5);q.addColorStop(0,c+'66');q.addColorStop(1,c+'00');g.fillStyle=q;g.fillRect(x-r*1.5,y-12-r*1.5,r*3,r*3);g.restore();
 for(let i=0;i<2;i++){const t=T0*(i?-2:1.5);PXL(oval(x,y,r*(1+i*.3),r*(.42+i*.12),t,t+4.4,30),i?'#ffd23f':c,3,1)}
